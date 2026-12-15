@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080a0c">
+  <title>CoCo — Code of Conduct</title>
+  <meta name="description" content="Code-only policies for embodied urban navigation. Explore CoCo's executable skills, CityNav streets and benchmark results.">
+  <meta property="og:title" content="CoCo — Code of Conduct">
+  <meta property="og:description" content="How 34 executable skills let a robot navigate city streets without a language model at runtime.">
+  <meta property="og:image" content="assets/motion/skills.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/data/report.js"></script>
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="assets/data/runs.js"></script>
+  <script defer src="assets/data/abotn.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="play.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="0 0 41 28"><path fill="currentColor" stroke="none" d="M0 26 11.6 2H19L7.4 26zm11 0L22.6 2H30L18.4 26zm11 0L33.6 2H41L29.4 26z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.1c-3.2.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.11-.75.41-1.26.74-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.44 4.44 0 0 1 1.18 3.08c0 4.41-2.69 5.39-5.26 5.67.42.36.78 1.06.78 2.15v3.1c0 .3.21.67.8.55A11.5 11.5 0 0 0 12 .8"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 19 19 5M19 19 5 5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14.5 2H5v20h14V6.5L14.5 2Zm-.5 0v5h5M8.5 11H15m-6.5 4H15m-6.5 3H12"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="2.5"/><path d="M2 9h20M6 6.3h.1m3.1 0h.1M8.5 9v11.5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5.9 4.45c0-1.1.78-1.5 1.74-.94l13.05 7.55c.89.56.89 1.36 0 1.88L7.64 20.49c-.96.57-1.74.16-1.74-.94Z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 1.7 21 7v10l-9 5.3L3 17V7L12 1.7ZM3 7l9 5 9-5m-9 5v10.3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM3 16V3h13"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M4.4 18A9.5 9.5 0 1 1 21.5 12M2 12v6h6M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M3 15v6h6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M1 7 12 2l11 5-11 5L1 7zm0 5 11 5 11-5M1 17l11 5 11-5"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><path d="M5 5H19V19H5ZM9 9h6v6H9ZM2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3"/></symbol>
+  <symbol id="i-track" viewBox="0 0 24 24"><path d="M3 21h18M5 17v-5M12 17V8M19 17V3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M20 9c0 5-8 13-8 13S4 14 4 9a8 8 0 0 1 16 0Z"/></symbol>
+<symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 6h10c2 0 3.2 1.1 3.7 3.5l1.3 7.1c.4 2.5-1.8 3.6-3.4 2l-3-3h-7l-3.2 3c-1.7 1.6-3.9.3-3.4-2l1.3-7.1C3.8 7.1 5 6 7 6Zm0 3v5M4.5 11.5h5M15.5 12.5h.5m1.8-2.7h.5"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><path d="M9 16a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 1 1 7.4 0Zm13.4 0a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 1 1 7.4 0Zm-3.7 0-4-9h-1m-4-2 2 .02M12 15l-3.1-4.2 3.4-3.6 2.5 2.8h3M14 4a1.45 1.45 0 1 1-2.9 0A1.45 1.45 0 1 1 14 4Z"/></symbol>
+<symbol id="i-group" viewBox="0 0 24 24"><path d="M15 7.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM6.8 19.5v-1.4a5.2 5.2 0 0 1 10.4 0v1.4ZM7.1 6a2.6 2.6 0 1 0-.1 5.2M5.4 14A4 4 0 0 0 2 18h2m12.9-12a2.6 2.6 0 1 1 .1 5.2m1.6 2.8a4 4 0 0 1 3.4 4h-2"/></symbol>
+<symbol id="i-traffic" viewBox="0 0 24 24"><path d="M9 2h6q2 0 2 2v16q0 2-2 2H9q-2 0-2-2V4q0-2 2-2ZM13.2 6.5a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 1 1 2.4 0Zm0 5.5a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 1 1 2.4 0Zm0 5.5a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 1 1 2.4 0ZM3 5l1 2m16 0 1-2M3 11l1 2m16 0 1-2M3 17l1 2m16 0 1-2"/></symbol>
+<symbol id="i-cone" viewBox="0 0 24 24"><path d="M3 20h18M6 19.5l5-16h2l5 16M8.8 10h6.4M7.2 15h9.6M3 6l2 2M21 6l-2 2"/></symbol>
+<symbol id="i-detect" viewBox="0 0 24 24"><path d="M2 8V3h5M17 3h5v5M2 16v5h5M17 21h5v-5M7 8h10v8H7z"/></symbol>
+<symbol id="i-flight" viewBox="0 0 24 24"><path d="M3 8q-2-5 3-5h2m8 0h2q5 0 3 5M3 16q-2 5 3 5h2m8 0h2q5 0 3-5M12 16V9M6 7h12M6 5v5m12-5v5M6 10l3 3h6l3-3M10 16h4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5v5h5M4 10a8 8 0 1 1 .7 6"/></symbol></defs></svg>
+
+<a href="#main" class="skip" data-zh="跳至主要内容">Skip to content</a>
+<header id="topbar">
+ <div class="wrap nav-inner">
+  <a href="#overview" class="brand" aria-label="CoCo"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg>CoCo</a>
+  <nav id="nav" aria-label="Main">
+    <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+    <a href="#runs" data-zh="实测">Runs</a>
+    <a href="#method" data-zh="方法">Method</a>
+    <a href="#citynav">CityNav</a>
+    <a href="#play" data-zh="挑战">Play</a>
+    <a href="#results" data-zh="结果">Results</a>
+    <a href="#resources" data-zh="论文与资源">Resources</a>
+  </nav>
+  <div class="nav-actions">
+   <button id="language" aria-label="切换为中文"><svg class="icon globe" aria-hidden="true"><use href="#i-globe"/></svg><span>中文</span></button>
+   <a class="github" href="https://github.com/CoCo-Nav/CoCo.git" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon gitmark" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+   <button id="menu" class="icon-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu" data-aria-zh="导航菜单"><svg class="icon menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+ </div>
+</header>
+<main id="main">
+ <section id="overview" aria-labelledby="title">
+
+  <div class="hero" id="hero">
+   <div id="stage">
+    <video id="story" poster="assets/motion/skills.webp" muted loop playsinline preload="none" aria-label="Illustration of CoCo skills in action" data-aria-zh="CoCo 街头技能动画"></video>
+   </div>
+   <div class="wrap hero-inner">
+    <div class="lead">
+     <div class="eyebrow" lang="en">Code of Conduct</div>
+     <h1 id="title">CoCo<span aria-hidden="true">.</span></h1>
+     <p class="subtitle"><span data-zh="用代码技能实现">Executable code skills for</span><br><span data-zh="室外社交导航。">outdoor social navigation.</span></p>
+     <div class="hero-actions">
+      <a href="#runs" class="cta primary" id="jump-run"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><span data-zh="观看实测">Watch runs</span></a>
+      <a href="#play" class="cta secondary"><svg class="icon pad" aria-hidden="true"><use href="#i-pad"/></svg><span data-zh="亲自挑战">Try a route</span></a>
+     </div>
+    </div>
+    <div class="director">
+     <a class="inline paper" href="assets/papers/CoCo.pdf" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg><span data-zh="英文论文">Read paper</span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+     <div class="skill-bar">
+      <button id="hero-inspect" title="Inspect skill">
+        <span class="mono" id="hero-encounter"></span>
+        <span class="function"><span id="hero-function"></span><span>()</span><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg></span>
+      </button>
+      <div id="loadout" role="group" aria-label="Choose a skill" data-aria-zh="切换技能">
+       <button><svg class="icon group" aria-hidden="true"><use href="#i-group"/></svg><span>01</span></button>
+       <button><svg class="icon bike" aria-hidden="true"><use href="#i-bike"/></svg><span>02</span></button>
+       <button><svg class="icon traffic" aria-hidden="true"><use href="#i-traffic"/></svg><span>03</span></button>
+       <button><svg class="icon cone" aria-hidden="true"><use href="#i-cone"/></svg><span>04</span></button>
+      </div>
+      <button id="story-toggle" class="round"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></button>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="numbers">
+   <div class="wrap figures">
+    <a href="#method" class="stat">
+     <strong>34</strong>
+     <span><svg class="icon stack" aria-hidden="true"><use href="#i-stack"/></svg><span data-zh="可执行技能">Executable skills</span></span>
+    </a>
+    <a href="#method" class="stat">
+     <strong>0</strong>
+     <span><svg class="icon chip" aria-hidden="true"><use href="#i-chip"/></svg><span data-zh="运行时大模型调用">Runtime LLM calls</span></span>
+    </a>
+    <a href="#results" data-bench="city" class="stat" title="CityNav safe success relative to Qwen3.8-27B with Plan">
+     <strong>2.10<em>×</em></strong>
+     <span><svg class="icon track" aria-hidden="true"><use href="#i-track"/></svg><span data-zh="CityNav 安全成功率¹">CityNav safe success¹</span></span>
+    </a>
+    <a href="#results" data-bench="outdoor" class="stat">
+     <strong>89.78<em>%</em></strong>
+     <span><svg class="icon map" aria-hidden="true"><use href="#i-map"/></svg><span data-zh="PointBench 室外成功率">Outdoor PointBench SR</span></span>
+    </a>
+   </div>
+  </div>
+ </section>
+
+
+ <section id="runs" class="chapter wrap">
+  <div class="section-top">
+   <div><div class="eyebrow" data-zh="01　测试回放">01 &nbsp; / &nbsp; Test replays</div>
+    <h2 data-zh="跟随 CoCo 走完全程">CoCo in motion.</h2></div>
+   <p data-zh="从 CityNav 街区到 ABotN-Bench 的实景重建，跟随 CoCo 过街、穿门、走到店铺入口。暂停回放就能查看当时生效的代码技能。">Follow CoCo through CityNav and the reconstructed streets, apartments and storefronts of ABotN-Bench. Pause at any step to inspect the code behind the move.</p>
+  </div>
+  <div class="replay-bar">
+   <div class="switches" id="replay-tabs" role="group" aria-label="Replay benchmark" data-aria-zh="回放基准">
+    <button aria-pressed="true" aria-controls="viewer routes">CityNav</button>
+    <button aria-pressed="false" aria-controls="viewer routes">ABotN-Bench</button>
+   </div>
+   <a class="inline" id="split-score" data-bench="city" href="#results"><span></span><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></a>
+  </div>
+  <div class="reel">
+   <div id="viewer">
+    <div id="feed">
+     <video id="journey" preload="none" playsinline muted poster="assets/motion/plaza-08-s08-first.webp" aria-label="CoCo test replay" data-aria-zh="CoCo 测试轨迹回放"></video>
+     <div id="boxes" aria-hidden="true"></div>
+     <svg id="map" viewBox="0 0 194 119" aria-hidden="true"><polyline id="route-line"/><polyline id="traveled"/><circle id="goal-dot" r="7"/><circle id="position" r="5"/></svg>
+     <button id="tap-run" aria-label="Play or pause" data-aria-zh="播放或暂停"><span><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></span></button>
+     <div class="feed-head"><span id="run-id" class="mono"></span><button id="detections" aria-pressed="true"><svg class="icon detect" aria-hidden="true"><use href="#i-detect"/></svg><span data-zh="检测框">Boxes</span></button>
+      <span id="point-goal" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 21 22 12 17 3 22Z"/></svg><span></span></span>
+     </div>
+     <div id="arrival" hidden><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
+     <div class="feed-hud">
+      <span id="mode-label"></span>
+      <span class="mono"><span id="step-label"></span><b id="velocity"></b><span id="speed-unit"></span> <i></i> <span id="goal-prefix"></span><b id="distance"></b> <span id="distance-unit"></span></span>
+     </div>
+    </div>
+    <div class="timeline">
+     <button id="play-run" class="icon-btn"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></button>
+     <span id="present">00:00</span>
+     <input type="range" id="seek" min="0" max="3312" step="1" value="0" aria-label="Replay position" data-aria-zh="回放进度">
+     <span id="duration">05:31</span>
+     <select id="rate" aria-label="Playback speed" data-aria-zh="回放倍速"><option value="1">1×</option><option value="3">3×</option><option value="6" selected>6×</option><option value="9">9×</option></select>
+     <button id="full-run" class="icon-btn" aria-label="Fullscreen" data-aria-zh="全屏播放"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+   </div>
+   <div class="itinerary">
+    <div class="mono route-head"><span data-zh="选择路线">Choose a run</span><span id="route-metric"></span></div>
+    <div id="routes" role="group" aria-label="Test episodes" data-aria-zh="测试路线"></div>
+    <div class="jump-points">
+     <div class="mono" data-zh="关键时刻">Key moments</div>
+     <div id="moments"></div>
+    </div>
+   </div>
+  </div>
+  <div class="under reel-foot">
+   <button class="text-link" id="frame-code"><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg><span></span><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+   <span class="replay-meta mono"></span>
+  </div>
+ </section>
+
+ <section id="method" class="chapter wrap">
+  <div class="section-top">
+   <div><div class="eyebrow" data-zh="02　方法">02 &nbsp; / &nbsp; Method</div>
+    <h2 data-zh="技能如何协同">Inside a decision.</h2>
+   </div>
+   <p data-zh="编程智能体根据回放改写技能，再用相同路况验证改动。上路后，多项技能共同决定速度、间距和绕行方向。">A coding agent rewrites skills and tests each revision on the same routes. At every step, the active skills set speed, clearance and passing direction.</p>
+  </div>
+  <div class="switches" id="cases" role="group" aria-label="Street encounters" data-aria-zh="街头情境"></div>
+  <div class="lab">
+   <div class="lab-visual">
+    <img id="case-img" alt="" loading="lazy" src="assets/skills/skill_overtake.webp" width="1152" height="776">
+    <span class="tag mono" data-zh="情境示意">Illustrated encounter</span>
+   </div>
+   <div class="lab-body">
+    <div aria-live="polite">
+     <div class="live mono" id="case-count"></div>
+     <h3 id="case-action"></h3>
+     <p id="case-why"></p>
+     <div class="telemetry">
+      <div><div data-zh="速度上限">Speed cap</div><strong id="speed"></strong> <small>m/s</small></div>
+      <div><div data-zh="横向偏移">Lateral bias</div><strong id="bias"></strong> <small>m</small></div>
+      <div><div data-zh="社交半径">Social radius</div><strong id="radius"></strong> <small>m</small></div>
+     </div>
+    </div>
+    <button class="text-link" id="inspect"><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg><span data-zh="查看生效的技能代码">Inspect active skills</span><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+   </div>
+  </div>
+  <div class="under">
+   <p data-zh="横向偏移为正表示向左，为负表示向右。">Positive bias steers left. Negative bias steers right.</p>
+   <button id="all-skills" class="inline" data-open="library"><span data-zh="浏览全部 34 项技能">Browse all 34 skills</span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></button>
+  </div>
+ </section>
+
+ <section id="citynav" class="chapter wrap">
+  <div class="section-top">
+   <div><div class="eyebrow" data-zh="03　交互式基准">03 &nbsp; / &nbsp; Benchmark</div><h2>CityNav</h2></div>
+   <p data-zh="海滨步道上怎么超越行人，雨夜路口何时过街，都是 CityNav 的考题。">From waterfront paths to night markets, CityNav tests when to pass, when to yield and where to cross.</p>
+  </div>
+  <div class="tour-tabs switches" id="city-tabs">
+   <button aria-pressed="true"><svg class="icon flight" aria-hidden="true"><use href="#i-flight"/></svg><span data-zh="穿越街区">FPV tour</span></button>
+   <button aria-pressed="false"><svg class="icon stack" aria-hidden="true"><use href="#i-stack"/></svg><span data-zh="十种视觉风格">10 visual styles</span></button>
+  </div>
+  <div id="air">
+   <div class="fpv-screen">
+    <video id="flight" preload="none" muted playsinline loop poster="assets/motion/flight.webp" aria-label="CityNav fly-through" data-aria-zh="CityNav 穿越镜头"></video>
+    <div class="flight-id mono"><svg class="icon flight" aria-hidden="true"><use href="#i-flight"/></svg> CityNav &nbsp; / &nbsp; FPV</div>
+    <div class="flight-info"><div id="sky" class="mono"></div><h3 id="rule"></h3></div>
+    <div class="air-controls">
+     <button id="prev-air" class="round" aria-label="Previous location" data-aria-zh="上一地点"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+     <button id="flight-toggle" class="round"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></button>
+     <button id="next-air" class="round" aria-label="Next location" data-aria-zh="下一地点"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+     <button id="full-air" class="round" aria-label="Fullscreen" data-aria-zh="全屏播放"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></button>
+    </div>
+   </div>
+   <div id="flight-stops" role="group" aria-label="Flight stops" data-aria-zh="穿越地点"></div>
+  </div>
+  <div id="stills" hidden>
+
+  <div class="panorama">
+    <img id="weather-image" loading="lazy" src="assets/citynav/style_rainy_night.webp" alt="">
+    <div class="weather-meta">
+     <div class="mono"><span id="weather-num">01 / 10</span> <span data-zh="风格示意">Style study</span></div>
+     <h3 id="weather-title" aria-live="polite"></h3>
+    </div>
+    <div class="weather-controls">
+     <button id="prev-style" class="round" aria-label="Previous style" data-aria-zh="上一种风格"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+     <button id="next-style" class="round" aria-label="Next style" data-aria-zh="下一种风格"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+  <div id="styles" role="group" aria-label="Visual styles" data-aria-zh="渲染风格"></div>
+  </div>
+  <div class="fact-list">
+   <div><strong>2,800</strong><span data-zh="导航任务">Navigation tasks</span></div>
+   <div><strong>134</strong><span data-zh="街区">Districts</span></div>
+   <div><strong>22</strong><span data-zh="相遇类型">Encounter types</span></div>
+   <div><strong>500</strong><span data-zh="测试行程">Test journeys</span></div>
+  </div>
+ </section>
+
+
+ <section id="play" class="chapter wrap">
+  <div class="section-top">
+   <div><div class="eyebrow" data-zh="04　导航挑战">04 &nbsp; / &nbsp; Play</div><h2 data-zh="轮到你掌控方向">Your turn to steer.</h2></div>
+   <p data-zh="带机器人走到橙色终点旗。满分 100，碰撞、贴得太近和闯红灯都会扣分。">Reach the orange flag with as much of your 100 points as you can. Close passes, collisions and red lights cost points.</p>
+  </div>
+  <div id="game">
+   <div class="switches" id="levels" role="group" aria-label="Select challenge" data-aria-zh="选择关卡">
+    <button aria-pressed="true"><span>01</span><b data-zh="路口通行">Signal crossing</b></button>
+    <button aria-pressed="false"><span>02</span><b data-zh="街市穿行">Market crowd</b></button>
+   </div>
+   <div class="arcade">
+    <div id="road">
+     <canvas width="1800" height="900" tabindex="0" aria-describedby="how-to task" aria-label="Drive the white robot to the orange flag" data-aria-zh="操控白色机器人走到橙色终点旗"></canvas>
+     <div id="feedback" role="status"></div>
+     <div id="finish" hidden>
+      <strong></strong>
+      <p></p>
+      <button class="cta primary" id="again"><svg class="icon reset" aria-hidden="true"><use href="#i-reset"/></svg><span data-zh="再来一次">Play again</span></button>
+     </div>
+    </div>
+    <div id="scoreboard">
+     <div class="score-top"><div class="mono" data-zh="本局得分">Your score</div><div id="personal-best"></div></div>
+     <div class="scoreline"><span><strong id="score">100</strong> / 100</span><span id="remaining" class="mono"></span></div>
+     <div class="clock-bar"><i></i></div>
+     <dl class="costs">
+      <div><dt data-zh="侵入社交距离">Personal space</dt><dd></dd></div>
+      <div><dt data-zh="碰撞">Collisions</dt><dd></dd></div>
+      <div><dt data-zh="交通违规">Traffic rules</dt><dd></dd></div>
+      <div><dt data-zh="耗时">Time</dt><dd></dd></div>
+     </dl>
+     <div class="play-actions">
+      <button class="cta primary" id="start"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><span></span></button>
+      <button class="cta secondary" id="retry" aria-label="Restart challenge" data-aria-zh="重新开始"><svg class="icon reset" aria-hidden="true"><use href="#i-reset"/></svg></button>
+     </div>
+    </div>
+   </div>
+   <div class="under game-notes">
+    <p id="task"></p>
+    <div id="how-to"><svg class="icon pad" aria-hidden="true"><use href="#i-pad"/></svg><span data-zh="方向键、WASD 或点按地图移动">WASD, arrows or tap to move</span></div>
+   </div>
+  </div>
+
+ </section>
+
+ <section id="results" class="chapter wrap">
+  <div class="section-top">
+   <div><div class="eyebrow" data-zh="05　实验结果">05 &nbsp; / &nbsp; Results</div><h2 data-zh="跨场景评测">Across benchmarks.</h2></div>
+   <p data-zh="同一套技能在 CityNav 测试中取得 33.60% 安全成功率，在 PointBench 的室外实景重建环境中取得 89.78% 成功率。">The same skills deliver 33.60% safe success on CityNav and 89.78% success on PointBench’s reconstructed streets.</p>
+  </div>
+  <div id="datasets" class="switches" role="group" aria-label="Benchmarks" data-aria-zh="评测基准"></div>
+  <div class="result-plate">
+   <div class="result-title">
+    <div><div class="mono" id="bench-name"></div><h3 id="metric-name"></h3></div>
+    <div id="metrics" role="group" aria-label="Metric" data-aria-zh="指标"></div>
+   </div>
+   <div id="chart" aria-live="polite"></div>
+   <button class="inline" id="expand-rows" aria-expanded="false"><span></span><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+   <div class="notes">
+    <p id="bench-note"></p><p id="metric-note"></p>
+   </div>
+   <div id="poi-next" hidden>
+    <div class="mono" data-zh="下一步">Next step</div>
+    <p data-zh="我们计划让视觉智能体根据店名和街景定位入口，提供沿途航点，再由 CoCo 逐段导航。">We plan to use a vision agent to locate the named storefront and propose waypoints. CoCo will navigate from one waypoint to the next.</p>
+   </div>
+  </div>
+  <div id="transfer-links" class="under" hidden>
+   <a class="text-link" id="watch-split" href="#runs"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg><span></span></a>
+   <a class="inline" href="assets/data/ABotN-results.csv" download><span data-zh="下载 ABotN 逐任务数据">ABotN task data</span><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg></a>
+  </div>
+  <div class="under" id="city-links">
+   <p data-zh="¹ CityNav 安全成功率为 CoCo 33.60%，Qwen3.8-27B（Plan）16.00%，前者是后者的 2.10 倍。">¹ CoCo achieves 2.10× the safe success rate of Qwen3.8-27B (Plan) on CityNav (33.60% vs. 16.00%).</p>
+   <a href="assets/data/CityNav-results.csv" download class="inline"><span data-zh="下载 CityNav 数据">CityNav data</span><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg></a>
+  </div>
+ </section>
+
+ <section id="resources" class="chapter wrap">
+  <div class="publication">
+   <div>
+    <div class="eyebrow" data-zh="06　论文与资源">06 &nbsp; / &nbsp; Resources</div>
+    <h2>Code of Conduct<span>.</span></h2>
+    <p class="full-title" data-zh="面向具身城市导航的纯代码策略">Code-Only Policies for Embodied Urban Navigation</p>
+    <div class="paper-actions">
+     <a class="cta primary" href="assets/papers/CoCo.pdf" target="_blank" rel="noopener"><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg><span data-zh="英文 PDF">Paper PDF</span></a>
+     <button class="cta secondary" data-open="citation"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg><span data-zh="引用论文">Cite this work</span></button>
+    </div>
+   </div>
+   <div class="links">
+    <button type="button" disabled><svg class="icon file" aria-hidden="true"><use href="#i-file"/></svg><span>arXiv</span><small data-zh="即将上线">Coming soon</small></button>
+    <a href="https://github.com/CoCo-Nav/CoCo.git" target="_blank" rel="noopener"><svg class="icon gitmark" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    <a href="https://github.com/CoCo-Nav/CoCo-Nav.github.io" target="_blank" rel="noopener"><svg class="icon page" aria-hidden="true"><use href="#i-page"/></svg><span>Project Page</span><svg class="icon ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    <a href="assets/data/skills.json" download><svg class="icon code" aria-hidden="true"><use href="#i-code"/></svg><span><span data-zh="技能库">Skill library</span> <small>JSON</small></span><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg></a>
+    <button data-open="model"><svg class="icon box" aria-hidden="true"><use href="#i-box"/></svg><span data-zh="三维传感器布局">3D sensor layout</span><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+   </div>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <a href="#overview" class="brand" aria-label="CoCo"><svg class="icon logo" aria-hidden="true"><use href="#i-logo"/></svg>CoCo</a>
+ <a class="credit" href="assets/credits.md" target="_blank" rel="noopener" data-zh="素材与许可">Asset credits</a>
+ <a class="inline" href="#overview"><span data-zh="回到顶部">Back to top</span><svg class="icon up" aria-hidden="true"><use href="#i-up"/></svg></a>
+</div></footer>
+
+<dialog id="model" aria-labelledby="model-heading">
+ <header><h2 id="model-heading" data-zh="CoCo 三维概念模型">CoCo in 3D</h2>
+ <button class="round" data-close aria-label="Close" data-aria-zh="关闭"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+ <div class="viewport">
+   <canvas id="robot" tabindex="0" aria-label="Drag or use arrow keys to rotate. Use plus or minus to zoom." data-aria-zh="拖拽或按方向键旋转，使用加减键缩放。"></canvas>
+   <div class="mono model-tag" data-zh="概念模型">Concept model</div>
+   <div id="tools-3d">
+    <button class="round" id="autoplay" aria-label="Toggle auto rotation" data-aria-zh="切换自动旋转" aria-pressed="false"><svg class="icon orbit" aria-hidden="true"><use href="#i-orbit"/></svg></button>
+    <button class="round" id="zoom-in" aria-label="Zoom in" data-aria-zh="放大"><svg class="icon plus" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    <button class="round" id="zoom-out" aria-label="Zoom out" data-aria-zh="缩小"><svg class="icon minus" aria-hidden="true"><use href="#i-minus"/></svg></button>
+   </div>
+   <div id="drag-hint" data-zh="拖拽旋转 · 滚轮或双指缩放">Drag to rotate · Scroll or pinch to zoom</div>
+ </div>
+ <div id="part-controls">
+  <div class="switches" id="parts">
+   <button data-zh="整机">Body</button><button>RGB-D</button><button data-zh="激光雷达">LiDAR</button>
+  </div>
+  <p id="part-info" aria-live="polite"></p>
+ </div>
+</dialog>
+<dialog id="library" aria-labelledby="library-heading">
+ <header><h2 id="library-heading" data-zh="可执行技能库">Executable skills</h2><button class="round" data-close aria-label="Close" data-aria-zh="关闭"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+ <div class="lib-main">
+   <div id="filter-row">
+    <div class="switches" id="scope"><button data-zh="当前生效">Active</button><button data-zh="全部 34 项">All 34</button></div>
+    <div class="selection"><select id="skill-select" aria-label="Choose skill" data-aria-zh="选择技能"></select><svg class="icon chev" aria-hidden="true"><use href="#i-chev"/></svg></div>
+   </div>
+   <div class="lib-info"><div id="priority" class="mono"></div><p id="desc"></p></div>
+   <div class="code-wrap"><pre tabindex="0"><code id="source"></code></pre>
+   <button class="icon-btn" data-copy="source" aria-label="Copy code" data-aria-zh="复制代码"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg></button></div>
+ </div>
+</dialog>
+<dialog id="citation" aria-labelledby="cite-heading">
+ <header><h2 id="cite-heading" data-zh="引用论文">Cite this work</h2><button class="round" data-close aria-label="Close" data-aria-zh="关闭"><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+ <pre id="bib" tabindex="0">@misc{coco2026,
+  title  = {Code of Conduct: Code-Only Policies for Embodied Urban Navigation},
+  year   = {2026},
+  url    = {https://github.com/CoCo-Nav/CoCo.git}
+}</pre>
+ <div class="cite-actions">
+  <a class="inline" href="assets/data/CoCo.bib" download><svg class="icon download" aria-hidden="true"><use href="#i-download"/></svg><span data-zh="下载 .bib">Download .bib</span></a>
+  <button class="cta primary" data-copy="bib"><svg class="icon copy" aria-hidden="true"><use href="#i-copy"/></svg><span data-zh="复制 BibTeX">Copy BibTeX</span></button>
+ </div>
+</dialog>
+<div class="sr-only" id="status" role="status"></div>
+</body>
+</html>

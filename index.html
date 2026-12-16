@@ -13,10 +13,11 @@
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="assets/data/report.js"></script>
-  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="motion.css?chapters=12">
   <script defer src="assets/data/runs.js"></script>
   <script defer src="assets/data/abotn.js"></script>
-  <script defer src="media.js"></script>
+  <script defer src="assets/data/flight.js"></script>
+  <script defer src="media.js?chapters=12"></script>
   <script defer src="play.js"></script>
   <script defer src="app.js"></script>
 </head>
@@ -239,13 +240,13 @@
     <div class="flight-id mono"><svg class="icon flight" aria-hidden="true"><use href="#i-flight"/></svg><span id="flight-source"></span></div>
     <div class="flight-info"><div id="sky" class="mono"></div><h3 id="rule"></h3></div>
     <div class="air-controls">
-     <button id="prev-air" class="round" aria-label="Previous location" data-aria-zh="上一地点"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
+     <button id="prev-air" class="round" aria-label="Previous shot" data-aria-zh="上一镜头"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
      <button id="flight-toggle" class="round"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></button>
-     <button id="next-air" class="round" aria-label="Next location" data-aria-zh="下一地点"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
+     <button id="next-air" class="round" aria-label="Next shot" data-aria-zh="下一镜头"><svg class="icon next" aria-hidden="true"><use href="#i-next"/></svg></button>
      <button id="full-air" class="round" aria-label="Fullscreen" data-aria-zh="全屏播放"><svg class="icon expand" aria-hidden="true"><use href="#i-expand"/></svg></button>
     </div>
    </div>
-   <div id="flight-stops" role="group" aria-label="Flight stops" data-aria-zh="穿越地点"></div>
+   <div id="flight-stops" role="group" aria-label="FPV chapters" data-aria-zh="穿越机镜头"></div>
   </div>
   <div id="stills" hidden>
 

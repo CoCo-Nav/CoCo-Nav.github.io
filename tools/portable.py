@@ -31,7 +31,7 @@ def dataurl(path):
 
 html = (root / "index.html").read_text()
 css = (root / "style.css").read_text() + "\n" + (root / "motion.css").read_text()
-html = html.replace('<link rel="stylesheet" href="motion.css">', "")
+html = re.sub(r'<link rel="stylesheet" href="motion[.]css(?:[?][^"]*)?">', "", html)
 
 css = re.sub(r"url\((assets/[^)]+)\)", lambda m: "url(" + dataurl(m[1]) + ")", css)
 html = re.sub(r"<script defer [^>]*></script>\s*", "", html)
@@ -84,7 +84,12 @@ function asset(key) {
 }
 for(const attr of ['srcset','src','poster','href']) {
   document.querySelectorAll('[data-local-'+attr+']').forEach(node=>{
-    let name=node.getAttribute('data-local-'+attr);
+    const name=node.getAttribute('data-local-'+attr);
+    // A checkout without the paper must still resolve the tour and its previews.
+    if (attr==='href' && !localAssets[name]) {
+      node.hidden=true;
+      return;
+    }
     if (attr==='srcset') node.srcset=name.replace(/assets\\/[\\w./-]+/g,asset);
     else {
       if (node.hasAttribute('download')) node.download=name.split('/').pop();
@@ -98,6 +103,7 @@ sources = [
     "assets/data/report.js",
     "assets/data/runs.js",
     "assets/data/abotn.js",
+    "assets/data/flight.js",
     "assets/hero/quadruped.js",
     "inspector.js",
     "media.js",

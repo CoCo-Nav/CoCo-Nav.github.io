@@ -8,7 +8,9 @@ The 60-second film opens with six native CARLA shots and continues through six p
 | 00:10 | `Town_C` | `native-06-s14` | 00:16 · `native-06-s11` · oncoming pedestrians | [Jiading](https://coco-nav.github.io/?tour=jiading#citynav) |
 | 00:20 | `Town15` | `native-07-s14` | 00:26 · `native-07-s17` · cyclist passing | [Barcelona campus](https://coco-nav.github.io/?tour=campus#citynav) |
 
-From 00:30 the player switches districts every five seconds. The street sequence covers the promenade, boulevard, cycle lane, market, old town and night market. Update the chapter times and bilingual captions in [media.js](../media.js) when changing the cut. See [credits](../assets/credits.md) for map and model sources.
+The remaining six shots start at 00:30, 00:35, 00:40, 00:45, 00:50 and 00:55. They show the waterfront promenade, a signalized junction, a cyclist riding along the curb, a group at the market, a snowy stop sign and a rainy intersection.
+
+The [shot list](../assets/data/flight.js) drives the twelve chapter buttons, captions, previous and next controls, and thumbnail export. Each entry specifies the start time, preview time, place, lighting and both languages. After changing the edit, update the list and run `node tools/flight_stills.mjs` to extract previews from the film. The player accepts a link to any shot, such as [the café at 00:05](https://coco-nav.github.io/?tour=cafe#citynav). See [credits](../assets/credits.md) for map and model sources.
 
 ## Render from the two checkouts
 
@@ -48,4 +50,4 @@ bash tools/films.sh flight "$work"
 bash tools/flight_previews.sh
 ```
 
-The encoder checks for 240 frames per native chapter and 720 procedural frames. It writes a seekable 1280 × 720 H.264 film at 24 fps, a poster and three map thumbnails to the site. The preview command copies the thumbnails and makes 5-second WebP loops at twice playback speed for the two CoCo READMEs. Use `bash tools/films.sh flight-master "$work"` for a higher bitrate copy at `$work/flight-master.mp4`. If you started a dedicated render service, stop it with `bash scripts/studio_ctl.sh stop render` in CoCo.
+The encoder checks for 240 frames per native chapter and 720 procedural frames. It writes a seekable 1280 × 720 H.264 film at 24 fps, a poster and twelve chapter thumbnails to the site. The preview command copies the three native map covers and makes 5-second WebP loops at twice playback speed for the two CoCo READMEs. Use `bash tools/films.sh flight-master "$work"` for a higher bitrate copy at `$work/flight-master.mp4`. If you started a dedicated render service, stop it with `bash scripts/studio_ctl.sh stop render` in CoCo.

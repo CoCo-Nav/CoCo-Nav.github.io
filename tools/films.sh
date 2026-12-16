@@ -55,11 +55,7 @@ case "$1" in
     if [[ "$1" == flight-master ]]; then exit 0; fi
     "$ffmpeg_bin" -loglevel error -y -ss 0.625 -i "$out/flight.mp4" \
       -frames:v 1 -quality 86 "$out/flight.webp"
-    for shot in downtown:1.15 jiading:11.25 campus:20.33; do
-      "$ffmpeg_bin" -loglevel error -y -ss "${shot#*:}" -i "$out/flight.mp4" \
-        -frames:v 1 -vf 'scale=768:432:flags=lanczos' -quality 85 \
-        "$site/assets/citynav/${shot%:*}.webp"
-    done
+    FFMPEG="$ffmpeg_bin" node "$site/tools/flight_stills.mjs"
     ;;
   *) echo "Choose skills, flight or flight-master" >&2; exit 2 ;;
 esac

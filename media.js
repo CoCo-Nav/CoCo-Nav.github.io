@@ -11,7 +11,12 @@ window.initShowcase = ({$, $$, t, pressed, selectIn, el, motion, swipe, code}) =
   const timeScale=()=>collection===0?3:1;
   const frameAt=time=>Math.round(time*frameRate());
   const file = name => window.siteAsset ? window.siteAsset(name) : name;
-  const movie = id => file('assets/motion/'+id+'.mp4');
+  function movie(id) {
+    const url=file('assets/motion/'+id+'.mp4');
+    // Keep cached copies of the shorter film separate from the new timeline.
+    return id==='flight' && !window.siteAsset && /^https?:/.test(location.protocol)
+      ? url+'?chapters='+stops.length : url;
+  }
   const pad = n => String(n).padStart(2,'0');
   const clock = sec => pad(Math.floor(sec/60))+':'+pad(Math.floor(sec%60));
   const seek = $('#seek');
@@ -21,22 +26,7 @@ window.initShowcase = ({$, $$, t, pressed, selectIn, el, motion, swipe, code}) =
     ['Crosswalk','Traffic signal','路口信号灯',90],
     ['WorkZone','Roadworks','施工围挡',82]
   ];
-  // The three native maps each have an establishing pass and a street-level shot.
-  const stops = [
-    {at:0, id:'downtown', map:'Town10HD_Opt', name:['Downtown','市中心'], sky:['Daylight','日间'],
-     rule:['Watch turning traffic.','留意路口转弯车辆'], cut:5, close:['Go around the group.','绕开咖啡馆外的交谈人群']},
-    {at:10, id:'jiading', map:'Town_C', name:['Jiading','嘉定'], sky:['After rain','雨后'],
-     rule:['Watch for people behind the bus.','留意公交车后方的行人'], cut:16, close:['Make room for oncoming walkers.','给迎面而来的行人让路']},
-    {at:20, id:'campus', map:'Town15', name:['Barcelona campus','巴塞罗那校园'], sky:['Daylight','日间'],
-     rule:['Use the crosswalk.','沿斑马线过街'], cut:26, close:['Let the cyclist pass.','为骑行者留出通道']},
-    {at:30, name:['Waterfront','海滨步道'], sky:['Golden hour','日落'], rule:['Share the promenade.','与行人共享步道']},
-    {at:35, name:['Boulevard','城市主干道'], sky:['Daylight','日间'], rule:['Wait for the walk signal.','看灯过街']},
-    {at:40, name:['Cycle lane','自行车道'], sky:['After rain','雨后'], rule:['Yield to crossing cyclists.','礼让横穿的骑行者']},
-    {at:45, name:['Market','街市'], sky:['Blue hour','暮色'], rule:['Leave groups room.','绕开交谈人群']},
-    {at:50, name:['Old town','老城巷道'], sky:['Light snow','小雪'], rule:['Stop before the crossing.','在停止线前停车']},
-    {at:55, name:['Night market','夜市'], sky:['Rainy night','雨夜'], rule:['Check for cross traffic.','留意横向来车']}
-  ];
-  const tourLength=60;
+  const {shots:stops, duration:tourLength}=window.COCO_FLIGHT;
   const cityPoster=stop=>file('assets/citynav/'+stop.id+'.webp');
   const runs = [
     ['Plaza','广场','Daylight','晴天',[[58,'Wait for traffic','等待车流'],[108,'Oncoming walker','迎面行人'],[157,'Pass a pair','绕过同行者']]],
@@ -78,7 +68,7 @@ window.initShowcase = ({$, $$, t, pressed, selectIn, el, motion, swipe, code}) =
     FAST_CYCLIST_EVADE:['Cyclist alert','骑行者预警'],
     WEATHER_CAUTIOUS_CRUISE:['Slow for visibility','低能见度缓行']
   };
-  let suspended=false, index=0, sample=0, currentShot=-1, currentCity=-1, currentFrame=-1, points=[], detections=true;
+  let suspended=false, index=0, sample=0, currentShot=-1, currentStop=-1, currentFrame=-1, points=[], detections=true;
   const videos = new Map();
   const urls = new Map();
   // SimpleHTTPServer returns status 200 for a byte-range request. Keep that
@@ -104,7 +94,7 @@ window.initShowcase = ({$, $$, t, pressed, selectIn, el, motion, swipe, code}) =
   function paint(v,time=v.currentTime) {
     const ctrl=videos.get(v);
     if(v===story) syncStory(time);
-    if(v===flight) syncFlight(ctrl.at ?? time);
+    if(v===flight) syncFlight(ctrl.at ?? (v.seeking ? v.currentTime : time));
     if(v===journey && !ctrl.loading && ctrl.at==null && ctrl.name===v.dataset.loaded) renderFrame(frameAt(time));
   }
   function tick(v) {
@@ -218,31 +208,30 @@ window.initShowcase = ({$, $$, t, pressed, selectIn, el, motion, swipe, code}) =
   };
   swipe($('#stage'),d=>shot(currentShot+d));
 
-  function chooseCity(i) {
+  function chooseStop(i) {
     const stop=stops[(i+stops.length)%stops.length];
-    const time=stop.at+(motion.matches ? 1 : 0);
-    setTime(flight,time,!motion.matches);
-    syncFlight(time);
+    if (!flight.readyState) flight.poster=cityPoster(stop);
+    setTime(flight,stop.at,!motion.matches);
+    syncFlight(stop.at);
   }
   function syncFlight(seconds) {
     const i=stops.findLastIndex(stop=>stop.at<=seconds);
     if (i<0) return;
     const stop=stops[i];
-    if (i!==currentCity) {
-      currentCity=i;
+    if (i!==currentStop) {
+      currentStop=i;
       $('#flight-source').textContent=stop.map ? 'UE5 / '+stop.map : 'CityNav / Streets';
-      $('#sky').textContent=pad(i+1)+' / '+t(...stop.name)+' · '+t(...stop.sky);
-      selectIn('#flight-stops',i);
+      $('#sky').textContent=clock(stop.at)+' / '+t(...stop.place)+' · '+t(...stop.sky);
+      $('#rule').textContent=t(...stop.caption);
+      selectIn('#flight-stops',i,false);
     }
-    const rule=t(...(stop.close && seconds>=stop.cut ? stop.close : stop.rule));
-    if ($('#rule').textContent!==rule) $('#rule').textContent=rule;
     const next=stops[i+1]?.at ?? tourLength;
     const progress=(seconds-stop.at)/(next-stop.at);
     $('#flight-stops').children[i]?.style.setProperty('--fill',Math.min(1,progress)*100+'%');
   }
-  $('#prev-air').onclick=()=>chooseCity(currentCity-1);
-  $('#next-air').onclick=()=>chooseCity(currentCity+1);
-  swipe($('.fpv-screen'),d=>chooseCity(currentCity+d));
+  $('#prev-air').onclick=()=>chooseStop(currentStop-1);
+  $('#next-air').onclick=()=>chooseStop(currentStop+1);
+  swipe($('.fpv-screen'),d=>chooseStop(currentStop+d));
   flight.onclick=()=>toggle(flight);
   $$('#city-tabs button').forEach((button,i)=>button.onclick=()=>{
     selectIn('#city-tabs',i);
@@ -488,19 +477,14 @@ window.initShowcase = ({$, $$, t, pressed, selectIn, el, motion, swipe, code}) =
 
   function locale() {
     $('#flight-stops').replaceChildren(...stops.map((stop,i)=>{
-      const btn=el('button',stop.map?'native-stop':'');
-      const title=t(...stop.name);
-      if (stop.map) {
-        const image=el('img');
-        image.alt='';
-        image.loading='lazy';
-        image.src=cityPoster(stop);
-        btn.append(image,el('span','mono',stop.map));
-      } else btn.append(el('span','mono',pad(i+1)));
-      btn.append(el('span','stop-title',title));
+      const btn=el('button'), image=el('img');
+      image.alt='';
+      image.loading='lazy';
+      image.src=cityPoster(stop);
+      btn.append(image,el('span','mono',clock(stop.at)),el('span','stop-title',t(...stop.name)));
       btn.setAttribute('aria-controls','flight');
-      btn.title=[clock(stop.at),title,stop.map].filter(Boolean).join(' · ');
-      btn.onclick=()=>chooseCity(i);
+      btn.title=[clock(stop.at),t(...stop.place),t(...stop.caption)].join(' · ');
+      btn.onclick=()=>chooseStop(i);
       return btn;
     }));
     loadout.forEach((b,i)=>{
@@ -511,7 +495,7 @@ window.initShowcase = ({$, $$, t, pressed, selectIn, el, motion, swipe, code}) =
     populateRoutes();
     describeRun();
     renderFrame(sample,true);
-    currentShot=currentCity=-1;
+    currentShot=currentStop=-1;
     videos.forEach((c,v)=>{icon(c.button,!v.paused);paint(v);});
   }
   return {locale,suspend,resume,playSplit};

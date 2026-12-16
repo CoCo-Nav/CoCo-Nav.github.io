@@ -1,8 +1,19 @@
 from pathlib import Path
-import sys, time, json, os, requests, uuid
+import json
+import os
+import sys
+import time
+import uuid
+
+import requests
 
 run = Path(sys.argv[1])
-gpu = int(sys.argv[2])
+# Support a Studio renderer or the per-GPU workers used for bulk capture.
+gpu = int(sys.argv[2]) if len(sys.argv) > 2 else None
+default_port = 8771 if gpu is None else 22310 + gpu
+endpoint = os.getenv("CITYNAV_RENDER_URL", f"http://127.0.0.1:{default_port}").rstrip(
+    "/"
+)
 frames = run / "frames"
 frames.mkdir(exist_ok=True)
 s = requests.Session()
@@ -14,6 +25,8 @@ for i, line in enumerate(open(run / "states.jsonl")):
     if target.exists():
         continue
     state = json.loads(line)
+    if state.get("nativeMap"):
+        raise ValueError("Use native_flight.py for native CityNav maps")
     for attempt in range(4):
         try:
             v = dict(
@@ -24,9 +37,7 @@ for i, line in enumerate(open(run / "states.jsonl")):
                 imageFormat="jpeg",
                 presentation="cinematic",
             )
-            r = s.post(
-                f"http://127.0.0.1:{22310 + gpu}/eden/photo/frame", json=v, timeout=530
-            )
+            r = s.post(f"{endpoint}/eden/photo/frame", json=v, timeout=530)
             if not r.ok:
                 print(r.status_code, r.content[:420])
             r.raise_for_status()

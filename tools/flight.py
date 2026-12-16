@@ -1,4 +1,4 @@
-"""Generate the six FPV camera paths, in CityNav's x/up/z coordinates."""
+"""Generate the six procedural FPV camera paths, in CityNav's x/up/z coordinates."""
 
 import json, math, sys
 from pathlib import Path

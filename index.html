@@ -227,16 +227,16 @@
  <section id="citynav" class="chapter wrap">
   <div class="section-top">
    <div><div class="eyebrow" data-zh="03　交互式基准">03 &nbsp; / &nbsp; Benchmark</div><h2>CityNav</h2></div>
-   <p data-zh="海滨步道上怎么超越行人，雨夜路口何时过街，都是 CityNav 的考题。">From waterfront paths to night markets, CityNav tests when to pass, when to yield and where to cross.</p>
+   <p data-zh="从市中心的十字路口飞到嘉定的林荫道，再穿过巴塞罗那的校园。500 条测试任务中，131 条位于这三张 UE5 原生地图，其余 369 条分布在程序化街区。">Fly through downtown traffic, tree-lined Jiading and a Barcelona campus. Three native UE5 maps host 131 of the 500 test tasks. Procedural districts host the other 369.</p>
   </div>
   <div class="tour-tabs switches" id="city-tabs">
-   <button aria-pressed="true"><svg class="icon flight" aria-hidden="true"><use href="#i-flight"/></svg><span data-zh="穿越街区">FPV tour</span></button>
+   <button aria-pressed="true"><svg class="icon flight" aria-hidden="true"><use href="#i-flight"/></svg><span data-zh="穿越机导览 · 1 分钟">FPV tour · 1 min</span></button>
    <button aria-pressed="false"><svg class="icon stack" aria-hidden="true"><use href="#i-stack"/></svg><span data-zh="十种视觉风格">10 visual styles</span></button>
   </div>
   <div id="air">
    <div class="fpv-screen">
     <video id="flight" preload="none" muted playsinline loop poster="assets/motion/flight.webp" aria-label="CityNav fly-through" data-aria-zh="CityNav 穿越镜头"></video>
-    <div class="flight-id mono"><svg class="icon flight" aria-hidden="true"><use href="#i-flight"/></svg> CityNav &nbsp; / &nbsp; FPV</div>
+    <div class="flight-id mono"><svg class="icon flight" aria-hidden="true"><use href="#i-flight"/></svg><span id="flight-source"></span></div>
     <div class="flight-info"><div id="sky" class="mono"></div><h3 id="rule"></h3></div>
     <div class="air-controls">
      <button id="prev-air" class="round" aria-label="Previous location" data-aria-zh="上一地点"><svg class="icon prev" aria-hidden="true"><use href="#i-prev"/></svg></button>
